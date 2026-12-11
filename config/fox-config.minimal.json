@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "cycleDays": 5,
+  "cycleJitterMinutes": 0,
+  "randomizeIp": false,
+  "randomizeUserAgent": true,
+  "waves": [
+    {
+      "id": "daily-touch",
+      "offsetSeconds": 0,
+      "concurrency": 1,
+      "requests": [
+        {
+          "name": "rest-table-read",
+          "method": "GET",
+          "path": "/rest/v1/keepalive?select=*&limit=1"
+        }
+      ]
+    }
+  ]
+}

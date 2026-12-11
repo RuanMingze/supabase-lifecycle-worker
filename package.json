@@ -1,0 +1,13 @@
+{
+  "name": "supabase-lifecycle-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers keep-alive scheduler for Supabase free-plan projects (Sheep / Fox editions)",
+  "scripts": {
+    "verify": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

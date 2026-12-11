@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "cycleDays": 3,
+  "cycleJitterMinutes": 90,
+  "randomizeIp": false,
+  "randomizeUserAgent": true,
+  "waves": [
+    {
+      "id": "opening-burst",
+      "offsetSeconds": 0,
+      "concurrency": 2,
+      "gapMs": 0,
+      "jitterSeconds": 0,
+      "requests": [
+        {
+          "name": "storage-buckets",
+          "method": "GET",
+          "path": "/storage/v1/bucket",
+          "timeoutMs": 10000
+        },
+        {
+          "name": "rest-table-read",
+          "method": "GET",
+          "path": "/rest/v1/keepalive?select=*&limit=1",
+          "timeoutMs": 10000
+        }
+      ]
+    },
+    {
+      "id": "followup",
+      "offsetSeconds": 300,
+      "concurrency": 1,
+      "gapMs": 8000,
+      "jitterSeconds": 20,
+      "requests": [
+        {
+          "name": "rpc-heartbeat",
+          "method": "POST",
+          "path": "/rest/v1/rpc/heartbeat",
+          "body": {},
+          "timeoutMs": 10000
+        },
+        {
+          "name": "rest-table-read",
+          "method": "GET",
+          "path": "/rest/v1/keepalive?select=*&limit=1",
+          "timeoutMs": 10000
+        }
+      ]
+    }
+  ]
+}

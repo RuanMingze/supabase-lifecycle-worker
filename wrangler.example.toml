@@ -1,0 +1,35 @@
+# Cloudflare Wrangler 参考配置（本地联调用）。
+# 实际部署走 Dashboard 时不需要这个文件，直接在控制台粘贴代码并添加变量即可。
+
+name = "supabase-lifecycle"
+main = "worker-fox.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# 切换到绵羊版时，把 main 改成 worker-sheep.js，并把 crons 改成 ["*/5 * * * *"]。
+[triggers]
+crons = ["* * * * *"]
+
+# 非敏感变量可以写在 vars 里；
+# SUPABASE_ANON_KEY、TRIGGER_TOKEN 这类密钥请用：
+#   pnpm dlx wrangler secret put SUPABASE_ANON_KEY
+#   pnpm dlx wrangler secret put TRIGGER_TOKEN
+# 不要把它们写进这个文件，也不要提交进版本库。
+[vars]
+SUPABASE_URL = "your-project-ref.supabase.co"
+DRY_RUN = "true"
+KEEPALIVE_TABLE = "keepalive"
+TIMEZONE_OFFSET_MINUTES = "480"
+REQUEST_TIMEOUT_MS = "10000"
+
+# FOX_CONFIG 内容较大且含业务逻辑，建议用 secret 方式注入，避免被 vars 明文展示。
+# 本地调试可先注释掉，改用 .dev.vars 文件（该文件已在 .gitignore 中排除）。
+
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = true
+
+# 免费套餐每个账号最多 5 个 Cron Trigger，且不支持秒级表达式。
+# 若已用满，请先删除不再使用的 Trigger 再添加新的。
